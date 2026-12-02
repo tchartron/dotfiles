@@ -133,6 +133,9 @@ Two layers:
 
 **Leader key: `Space`.** Vim 8.1+ is required for the plugin layer.
 
+A day-to-day memo (keys, fugitive workflow, habits) lives in
+[`config/vim/cheatsheet.md`](config/vim/cheatsheet.md); preview it with `<Space>m`.
+
 ### Quick reference
 
 Every custom key in one place (details in the sections below). `<Space>` is the
@@ -140,15 +143,11 @@ leader. On a server without the plugin layer, only the stock Vim keys work.
 
 | Keys | Action |
 | --- | --- |
-| `<Space>f` | Find a file by name |
-| `<Space>a` | Same, including ignored files (`vendor/`) |
-| `<Space>/` | Search text in the whole project, live |
-| `<Space>?` | Same, including ignored files |
-| `<Space>*` | Search the word under the cursor |
+| `<Space>f` | Find a file by name (ignored files such as `vendor/` included) |
+| `<Space>/` | Search text in the whole project, live (ignored files included) |
 | `<Space>s` | Jump to a class or function by name |
 | `<Space>o` | Outline of the current file |
 | `<Space>b` | Open buffers |
-| `<Space>H` | Recently opened files |
 | `<Space>e` | Toggle the file explorer sidebar |
 | `-` | Parent directory (vinegar) |
 | `<Space>m` | Preview the Markdown file, rendered |
@@ -176,13 +175,9 @@ variable. With the language server on macOS it follows the symbol across files
 
 | Keys | Action |
 | --- | --- |
-| `<Space>f` | Fuzzy **file name** finder with preview. Respects `.gitignore` |
-| `<Space>a` | Same, but **includes ignored files** (`vendor/`, `node_modules/`) |
-| `<Space>/` | **Live content search** (ripgrep re-runs on every keystroke) |
-| `<Space>?` | Live content search that **ignores `.gitignore`** (search `vendor/`) |
-| `<Space>*` | Search the word under the cursor |
+| `<Space>f` | Fuzzy **file name** finder with preview. **Includes ignored files** (`vendor/`, `node_modules/`) |
+| `<Space>/` | **Live content search** (ripgrep re-runs on every keystroke), ignored files included |
 | `<Space>b` | Open buffers |
-| `<Space>H` | Recently opened files |
 | `<Space>o` | Outline of the current file (functions, classes, via ctags) |
 | `<Space>s` | **Symbol search**: type a class or function name across the whole project, `Enter` |
 | `<Space>e` | Toggle the **file explorer sidebar** (tree view) |
@@ -211,7 +206,7 @@ put.
 | --- | --- |
 | `<CR>` | Open the file, or expand / collapse the folder |
 | `<Space>f` | **Fuzzy go to file** (whole project); the file opens next to the tree |
-| `<Space>a` `<Space>/` `<Space>?` `<Space>b` `<Space>H` | The other finders, also opening next to the tree |
+| `<Space>/` `<Space>b` | The other finders, also opening next to the tree |
 | `%` | New file |
 | `d` | New directory |
 | `R` | Rename |
@@ -340,8 +335,8 @@ tags and keywords), `comment` (`gc` / `gcc` toggle comments), `editorconfig`,
 
 - **Display:** line numbers (relative in normal mode, absolute in insert),
   cursor line, sign column always on, 5 lines of scroll margin, **long lines
-  wrapped** at word boundaries (indented, continuation marked `↪`; display only,
-  the file is not changed; `yow` toggles it), **transparent background** (the
+  wrapped** (display only, the file is not changed; `yow` toggles it),
+  **transparent background** (the
   gruvbox background is cleared so Ghostty's opacity and blur show through),
   visible tabs / trailing spaces / non-breaking spaces, truecolor when the
   terminal supports it, 256 colors on a basic `$TERM`.

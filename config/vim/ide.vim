@@ -8,10 +8,9 @@
 " Leader is <Space>. Muscle memory that exists only on this layer:
 "
 "   <leader>e   explorer sidebar
-"   <leader>f   files            <leader>b   buffers        -    parent directory
-"   <leader>a   files, ignored too (vendor/)
-"   <leader>/   live ripgrep     <leader>?   same, ignoring .gitignore (vendor/)
-"   <leader>*   grep word        <leader>H   recent files   <leader>o   outline (tags)
+"   <leader>f   files (ignored ones too: vendor/)           -    parent directory
+"   <leader>/   live ripgrep (ignored files too)
+"   <leader>b   buffers          <leader>o   outline (tags)
 "   <leader>gs  git status       <leader>gb  git blame      <leader>gd  git diff
 "   <leader>gl  git log          ]c / [c     next/prev hunk
 "   <leader>hs / hp / hu   stage / preview / undo hunk (gitgutter)
@@ -70,12 +69,13 @@ endif
 " ---------------------------------------------------------------------------
 
 if s:has('fzf') && s:has('fzf.vim') && executable('fzf')
-    " List files with ripgrep so .gitignore is respected.
+    " List files with ripgrep, ignored ones too (vendor/, node_modules/).
     if executable('rg')
-        let $FZF_DEFAULT_COMMAND = 'rg --files --hidden --glob "!.git"'
+        let $FZF_DEFAULT_COMMAND = 'rg --files --no-ignore --hidden --glob "!.git"'
     endif
 
-    " Live ripgrep: the search is re-run on every keystroke. (:Rg with an
+    " Live ripgrep, ignored files included (vendor/, node_modules/): the search
+    " is re-run on every keystroke. (:Rg with an
     " empty pattern would list every line of a big repository.) Select several
     " results with <Tab> and press <CR> to send them to the quickfix list,
     " then use :cdo / :cfdo for project-wide edits.
@@ -90,19 +90,12 @@ if s:has('fzf') && s:has('fzf.vim') && executable('fzf')
         call fzf#vim#grep(l:initial, 1, fzf#vim#with_preview(l:spec), a:fullscreen)
     endfunction
 
-    command! -nargs=* -bang RG call s:RipgrepFzf('', <q-args>, <bang>0)
-    command! -nargs=* -bang RGAll call s:RipgrepFzf('--no-ignore --hidden --glob "!.git"', <q-args>, <bang>0)
-
-    " Same as :Files but also lists ignored files (vendor/, node_modules/).
-    command! -bang -nargs=? -complete=dir FilesAll
-    \ call fzf#vim#files(<q-args>, fzf#vim#with_preview({'source':
-    \ 'rg --files --no-ignore --hidden --glob "!.git"'}), <bang>0)
+    command! -nargs=* -bang RG call s:RipgrepFzf('--no-ignore --hidden --glob "!.git"', <q-args>, <bang>0)
 
     " In the explorer sidebar the finders run from the previous window, so
     " the chosen file opens next to the tree instead of replacing it.
     function! s:ExplorerFinders() abort
-        for [l:key, l:cmd] in [['f', 'Files'], ['a', 'FilesAll'], ['b', 'Buffers'],
-        \                      ['H', 'History'], ['/', 'RG'], ['?', 'RGAll']]
+        for [l:key, l:cmd] in [['f', 'Files'], ['b', 'Buffers'], ['/', 'RG']]
             execute 'nnoremap <buffer> <silent> <leader>' . l:key
             \ . ' :wincmd p<Bar>' . l:cmd . '<CR>'
         endfor
@@ -114,13 +107,9 @@ if s:has('fzf') && s:has('fzf.vim') && executable('fzf')
     augroup END
 
     nnoremap <leader>f :Files<CR>
-    nnoremap <leader>a :FilesAll<CR>
     nnoremap <leader>b :Buffers<CR>
-    nnoremap <leader>H :History<CR>
     nnoremap <leader>o :BTags<CR>
     nnoremap <leader>/ :RG<CR>
-    nnoremap <leader>? :RGAll<CR>
-    nnoremap <leader>* :Rg <C-r><C-w><CR>
 endif
 
 " ---------------------------------------------------------------------------

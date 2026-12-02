@@ -68,14 +68,8 @@ set signcolumn=yes
 set scrolloff=5
 set sidescrolloff=5
 
-" Wrap long lines visually (the file itself is not changed). Wrap at word
-" boundaries, keep the indentation and mark continuation lines with an arrow.
+" Wrap long lines visually (the file itself is not changed).
 set wrap
-if has('linebreak')
-    set linebreak
-    set breakindent
-    let &showbreak = '↪ '
-endif
 
 " j/k move by screen line on wrapped lines. With a count (the relative line
 " numbers: 5j) they keep moving by real lines.

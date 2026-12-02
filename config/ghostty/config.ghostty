@@ -12,17 +12,17 @@ theme = Gruvbox Dark
 
 # Nerd Font variant: provides the icons used by starship and tmux.
 font-family = Maple Mono NF
-font-size = 13
+font-size = 12
 font-thicken = false
 
 # ---------------------------------------------------------------------------
 # Window
 # ---------------------------------------------------------------------------
 
-background-opacity = .9
+background-opacity = .95
 background-blur = true
 
-window-padding-x = 7
+window-padding-x = 4
 window-padding-y = 7
 
 window-decoration = true
