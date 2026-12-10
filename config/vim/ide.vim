@@ -7,7 +7,8 @@
 "
 " Leader is <Space>. Muscle memory that exists only on this layer:
 "
-"   <leader>e   explorer sidebar
+"   <leader>e   explorer sidebar (opens on the current file, again to close)
+"   <leader><Tab>   previous file
 "   <leader>f   files (ignored ones too: vendor/)           -    parent directory
 "   <leader>/   live ripgrep (ignored files too)
 "   <leader>b   buffers          <leader>o   outline (tags)
@@ -65,6 +66,37 @@ if s:has('gruvbox')
 endif
 
 " ---------------------------------------------------------------------------
+" File explorer (NERDTree)
+" ---------------------------------------------------------------------------
+
+if s:has('nerdtree')
+    " vim-vinegar keeps `-` and the directory view, so NERDTree must not
+    " take over netrw.
+    let g:NERDTreeHijackNetrw = 0
+
+    " The tree is for looking around: it closes as soon as a file is opened.
+    let g:NERDTreeQuitOnOpen = 1
+    let g:NERDTreeMinimalUI = 1
+    let g:NERDTreeShowHidden = 1
+    let g:NERDTreeIgnore = ['^\.git$', '\.DS_Store$', '^node_modules$']
+    let g:NERDTreeWinSize = 35
+
+    " Toggle: close when open, otherwise open with the current file revealed
+    " (falls back to the working directory for a buffer without a file).
+    function! s:ToggleExplorer() abort
+        if exists('g:NERDTree') && g:NERDTree.IsOpen()
+            NERDTreeClose
+        elseif expand('%') !=# '' && &buftype ==# ''
+            NERDTreeFind
+        else
+            NERDTree
+        endif
+    endfunction
+
+    nnoremap <silent> <leader>e :call <SID>ToggleExplorer()<CR>
+endif
+
+" ---------------------------------------------------------------------------
 " Files and search (fzf)
 " ---------------------------------------------------------------------------
 
@@ -103,7 +135,7 @@ if s:has('fzf') && s:has('fzf.vim') && executable('fzf')
 
     augroup fzf_in_explorer
         autocmd!
-        autocmd FileType netrw call s:ExplorerFinders()
+        autocmd FileType netrw,nerdtree call s:ExplorerFinders()
     augroup END
 
     nnoremap <leader>f :Files<CR>

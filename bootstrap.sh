@@ -187,6 +187,7 @@ if [[ "$PLATFORM" == "macos" ]]; then
                 "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 
             if [[ -x /opt/homebrew/bin/brew ]]; then
+                vezvez
                 BREW="/opt/homebrew/bin/brew"
             elif [[ -x /usr/local/bin/brew ]]; then
                 BREW="/usr/local/bin/brew"

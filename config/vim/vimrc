@@ -164,6 +164,10 @@ let g:netrw_winsize = 25
 
 nnoremap <silent> <leader>e :Lexplore<CR>
 
+" Jump back to the previous file (stock <C-^>, which many terminals and
+" keyboard layouts cannot type). Press again to come back.
+nnoremap <silent> <leader><Tab> <C-^>
+
 " ---------------------------------------------------------------------------
 " Files
 " ---------------------------------------------------------------------------

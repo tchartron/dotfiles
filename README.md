@@ -148,7 +148,8 @@ leader. On a server without the plugin layer, only the stock Vim keys work.
 | `<Space>s` | Jump to a class or function by name |
 | `<Space>o` | Outline of the current file |
 | `<Space>b` | Open buffers |
-| `<Space>e` | Toggle the file explorer sidebar |
+| `<Space>e` | Explorer sidebar, opened on the current file (again to close) |
+| `<Space><Tab>` | Previous file (same as `Ctrl-^`); again to come back |
 | `-` | Parent directory (vinegar) |
 | `<Space>m` | Preview the Markdown file, rendered |
 | `gd` | **Go to definition** (where the function, class or variable is defined). `Ctrl-O` goes back |
@@ -179,7 +180,7 @@ variable. With the language server on macOS it follows the symbol across files
 | `<Space>b` | Open buffers |
 | `<Space>o` | Outline of the current file (functions, classes, via ctags) |
 | `<Space>s` | **Symbol search**: type a class or function name across the whole project, `Enter` |
-| `<Space>e` | Toggle the **file explorer sidebar** (tree view) |
+| `<Space>e` | Toggle the **file explorer sidebar**, revealing the current file |
 | `-` | Open the parent directory (vinegar). `-` again goes up |
 | `<Space><Space>` | Clear search highlighting |
 | `<Space>m` | **Preview the Markdown file** (see below) |
@@ -197,25 +198,30 @@ Other fzf commands (type them with `:`): `:GFiles` (tracked files), `:GFiles?`
 
 ### File explorer
 
-`<Space>e` toggles a tree sidebar on the left (netrw, bundled with Vim, so it
-works on any server). Files open in the window you came from and the tree stays
-put.
+`<Space>e` opens a NERDTree sidebar on the left **with the current file
+revealed**, git markers next to changed files (nerdtree-git-plugin), and `<Space>e`
+again closes it. It is made for looking around: opening a file closes the tree.
+Without the plugin (a server) it falls back to netrw, bundled with Vim.
 
 | Key (in the sidebar) | Action |
 | --- | --- |
-| `<CR>` | Open the file, or expand / collapse the folder |
+| `<CR>` / `o` | Open the file (the tree closes), or expand / collapse the folder |
+| `t` / `i` / `s` | Open in a new tab / horizontal split / vertical split |
 | `<Space>f` | **Fuzzy go to file** (whole project); the file opens next to the tree |
-| `<Space>/` `<Space>b` | The other finders, also opening next to the tree |
-| `%` | New file |
-| `d` | New directory |
-| `R` | Rename |
-| `D` | Delete |
-| `gh` | Show / hide dotfiles (vinegar) |
-| `-` | Go up one directory |
+| `<Space>/` `<Space>b` | The other finders |
+| `m` | Menu: add, move, delete, copy a file or directory |
+| `I` | Show / hide dotfiles |
+| `u` / `C` | Go up one directory / make the selected directory the root |
+| `R` | Refresh |
 | `?` | List every explorer key |
 
-A habit that scales to big projects: use `<Space>f` or `<Space>/` to get
-somewhere fast, and the sidebar only to orient yourself or manage files.
+`-` is still vim-vinegar's directory view (netrw), handy to browse the folder of
+the current file in a normal window.
+
+Switching files quickly: `<Space>b` for open files, `<Space>f` or `<Space>/` to
+find any file, `<Space><Tab>` for the previous one, `Ctrl-O` / `Ctrl-I` to walk
+back and forward through jumps, and global marks (`mA` then `` `A `` from any
+file) for the few files you keep returning to.
 
 ### Project-wide refactors with the quickfix list
 
@@ -320,6 +326,8 @@ diff mode. In a commit message, `:wq` commits and `:q!` aborts.
 - **vim-unimpaired:** `]q [q` quickfix, `]b [b` buffers, `]f [f` files,
   `]<Space> [<Space>` add blank lines, `[e ]e` move lines, and toggles such as
   `yow` (wrap), `yon` (numbers), `yoh` (highlight), `yol` (list characters).
+- **nerdtree** and **nerdtree-git-plugin:** the `<Space>e` explorer, see
+  [File explorer](#file-explorer).
 - **vim-vinegar:** `-` opens the directory view; `~` goes home, `.` builds a
   shell command with the file under the cursor.
 - **vim-eunuch:** `:Rename`, `:Move`, `:Delete`, `:Mkdir`, `:Chmod`,

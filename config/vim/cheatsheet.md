@@ -19,7 +19,8 @@ layer and does nothing on a server. Anything not listed here is stock Vim.
 | `<Space>b` | Open buffers |
 | `<Space>o` | Outline of the current file (ctags) |
 | `<Space>s` | Symbol search: class / function name across the project *(macOS)* |
-| `<Space>e` | Toggle the explorer sidebar |
+| `<Space>e` | Explorer sidebar on the current file, with git markers (again to close) |
+| `<Space><Tab>` | Previous file; again to come back |
 | `-` | Open the parent directory (vinegar); `-` again goes up |
 | `<Space><Space>` | Clear search highlighting |
 | `<Space>m` | Preview the Markdown file, rendered (glow) |
@@ -32,9 +33,10 @@ Other fzf commands (type with `:`): `:History` (recent files), `:GFiles?`
 (changed files), `:Lines`, `:BLines`, `:Commits`, `:BCommits`, `:Commands`,
 `:Maps`, `:Helptags`.
 
-In the explorer sidebar: `<CR>` open, `%` new file, `d` new directory, `R`
-rename, `D` delete, `gh` show/hide dotfiles, `?` all keys. `<Space>f`, `<Space>/`
-and `<Space>b` also work there and open the file next to the tree.
+In the explorer sidebar: `<CR>` open (the tree closes), `t` / `s` / `i` open in
+tab / vsplit / split, `m` menu (add, move, delete), `I` show/hide dotfiles, `?`
+all keys. `<Space>f`, `<Space>/` and `<Space>b` also work there. Without the
+plugin (server) the sidebar is netrw.
 
 ### Code intelligence *(macOS)*
 

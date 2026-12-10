@@ -16,6 +16,10 @@
 core  junegunn/fzf             ed173e71e44b2a5fa6264ecf232a153dee6994d0
 core  junegunn/fzf.vim         fe5f1fd45418c1a4d905f44a59357008058cc789
 
+# File explorer (reveal current file, git markers)
+core  preservim/nerdtree           690d061b591525890f1471c6675bcb5bdc8cdff9
+core  Xuyuanp/nerdtree-git-plugin  e1fe727127a813095854a5b063c15e955a77eafb
+
 # Git
 core  tpope/vim-fugitive       3b753cf8c6a4dcde6edee8827d464ba9b8c4a6f0
 core  airblade/vim-gitgutter   90b75207bd9b55d8ac4af15f72b4e935462014d0
