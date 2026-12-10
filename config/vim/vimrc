@@ -71,13 +71,6 @@ set sidescrolloff=5
 " Wrap long lines visually (the file itself is not changed).
 set wrap
 
-" j/k move by screen line on wrapped lines. With a count (the relative line
-" numbers: 5j) they keep moving by real lines.
-nnoremap <expr> j v:count ? 'j' : 'gj'
-nnoremap <expr> k v:count ? 'k' : 'gk'
-xnoremap <expr> j v:count ? 'j' : 'gj'
-xnoremap <expr> k v:count ? 'k' : 'gk'
-
 set splitright
 set splitbelow
 
@@ -85,7 +78,29 @@ set splitbelow
 set list
 set listchars=tab:»\ ,trail:·,nbsp:+
 
-set statusline=%<%f\ %h%m%r%=%y\ %l:%c\ %P
+" The mode is shown at the start of the statusline (Vim itself prints nothing
+" in normal mode), so the "-- INSERT --" message is turned off.
+set noshowmode
+
+let s:mode_names = {
+\   'n': 'NORMAL', 'no': 'O-PENDING', 'i': 'INSERT', 'R': 'REPLACE',
+\   'v': 'VISUAL', 'V': 'V-LINE', "\<C-v>": 'V-BLOCK',
+\   's': 'SELECT', 'S': 'S-LINE', "\<C-s>": 'S-BLOCK',
+\   'c': 'COMMAND', 'r': 'PROMPT', '!': 'SHELL', 't': 'TERMINAL',
+\}
+
+" Only the active window shows the mode; the others stay blank.
+function! StatusMode() abort
+    if exists('g:statusline_winid') && g:statusline_winid != win_getid()
+        return ''
+    endif
+
+    let l:mode = mode()
+
+    return ' ' . get(s:mode_names, l:mode, get(s:mode_names, l:mode[0], l:mode)) . ' '
+endfunction
+
+set statusline=%{StatusMode()}%<%f\ %h%m%r%=%y\ %l:%c\ %P
 
 " Keep line numbers relative in normal mode and absolute in insert mode.
 augroup numbertoggle

@@ -163,7 +163,6 @@ leader. On a server without the plugin layer, only the stock Vim keys work.
 | `]c` / `[c` | Next / previous changed hunk |
 | `<Space>hs` `hp` `hu` | Stage / preview / undo a hunk |
 | `<Space>yp` / `<Space>yP` | Copy the file path (relative to the working directory / absolute) |
-| `j` / `k` | Move by screen line on wrapped lines (a count, `5j`, moves by real lines) |
 | `:Rename` `:Delete` `:Mkdir` `:SudoWrite` | File operations (vim-eunuch) |
 | `<Space><Space>` | Clear search highlighting |
 

@@ -23,7 +23,6 @@ layer and does nothing on a server. Anything not listed here is stock Vim.
 | `-` | Open the parent directory (vinegar); `-` again goes up |
 | `<Space><Space>` | Clear search highlighting |
 | `<Space>m` | Preview the Markdown file, rendered (glow) |
-| `j` / `k` | Move by screen line on wrapped lines (`5j` still moves by real lines) |
 
 Inside an fzf list: type to filter, `Ctrl-J/K` to move, `Enter` opens,
 `Ctrl-T` / `Ctrl-X` / `Ctrl-V` open in a tab / split / vsplit, `Tab` marks

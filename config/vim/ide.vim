@@ -198,7 +198,7 @@ function! StatusALE() abort
     return printf(' E:%d W:%d', l:errors, l:counts.total - l:errors)
 endfunction
 
-set statusline=%<%f%{StatusGit()}\ %h%m%r%=%{StatusALE()}\ %y\ %l:%c\ %P
+set statusline=%{StatusMode()}%<%f%{StatusGit()}\ %h%m%r%=%{StatusALE()}\ %y\ %l:%c\ %P
 
 " ---------------------------------------------------------------------------
 " Lint, fix and LSP (ALE)
