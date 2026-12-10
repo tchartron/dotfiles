@@ -74,8 +74,6 @@ if s:has('nerdtree')
     " take over netrw.
     let g:NERDTreeHijackNetrw = 0
 
-    " The tree is for looking around: it closes as soon as a file is opened.
-    let g:NERDTreeQuitOnOpen = 1
     let g:NERDTreeMinimalUI = 1
     let g:NERDTreeShowHidden = 1
     let g:NERDTreeIgnore = ['^\.git$', '\.DS_Store$', '^node_modules$']

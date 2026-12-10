@@ -200,12 +200,12 @@ Other fzf commands (type them with `:`): `:GFiles` (tracked files), `:GFiles?`
 
 `<Space>e` opens a NERDTree sidebar on the left **with the current file
 revealed**, git markers next to changed files (nerdtree-git-plugin), and `<Space>e`
-again closes it. It is made for looking around: opening a file closes the tree.
+again closes it. Opening a file leaves the tree open.
 Without the plugin (a server) it falls back to netrw, bundled with Vim.
 
 | Key (in the sidebar) | Action |
 | --- | --- |
-| `<CR>` / `o` | Open the file (the tree closes), or expand / collapse the folder |
+| `<CR>` / `o` | Open the file, or expand / collapse the folder |
 | `t` / `i` / `s` | Open in a new tab / horizontal split / vertical split |
 | `<Space>f` | **Fuzzy go to file** (whole project); the file opens next to the tree |
 | `<Space>/` `<Space>b` | The other finders |

@@ -33,7 +33,7 @@ Other fzf commands (type with `:`): `:History` (recent files), `:GFiles?`
 (changed files), `:Lines`, `:BLines`, `:Commits`, `:BCommits`, `:Commands`,
 `:Maps`, `:Helptags`.
 
-In the explorer sidebar: `<CR>` open (the tree closes), `t` / `s` / `i` open in
+In the explorer sidebar: `<CR>` open, `t` / `s` / `i` open in
 tab / vsplit / split, `m` menu (add, move, delete), `I` show/hide dotfiles, `?`
 all keys. `<Space>f`, `<Space>/` and `<Space>b` also work there. Without the
 plugin (server) the sidebar is netrw.
