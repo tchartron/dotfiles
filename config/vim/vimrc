@@ -106,7 +106,7 @@ set statusline=%{StatusMode()}%<%f\ %h%m%r%=%y\ %l:%c\ %P
 augroup numbertoggle
     autocmd!
     autocmd BufEnter,FocusGained,InsertLeave,WinEnter *
-        \ set relativenumber
+        \ if &buftype !=# 'terminal' | set relativenumber | endif
     autocmd BufLeave,FocusLost,InsertEnter,WinLeave *
         \ set norelativenumber
 augroup END
@@ -167,6 +167,71 @@ nnoremap <silent> <leader>e :Lexplore<CR>
 " Jump back to the previous file (stock <C-^>, which many terminals and
 " keyboard layouts cannot type). Press again to come back.
 nnoremap <silent> <leader><Tab> <C-^>
+
+" ---------------------------------------------------------------------------
+" Terminal
+" ---------------------------------------------------------------------------
+
+" :terminal is bundled with Vim 8.1+. <leader>t toggles one shell in a split at
+" the bottom. Hiding it does not stop the shell (or whatever runs in it): the
+" next toggle brings the same session back. Typing goes to the shell, and
+" <C-w> is Vim's window prefix there: <C-w>t hides, <C-w>N leaves typing mode
+" (scroll, search, yank; i or a to type again), <C-w>h/j/k/l move, <C-w>. sends
+" a literal Ctrl-W to the shell. Ctrl-D in the shell closes it for good.
+"
+" Quitting Vim ends a hidden shell that sits at its prompt. Something running
+" in the foreground (a server, a build) is left alone and Vim refuses to quit
+" (E947), as it would for an unsaved buffer.
+if has('terminal')
+    let s:term_buf = -1
+
+    function! s:ToggleTerminal() abort
+        let l:win = s:term_buf > 0 ? bufwinnr(s:term_buf) : -1
+
+        " Shown: hide it. :hide, not :close, which refuses on a running job.
+        if l:win != -1
+            call win_execute(win_getid(l:win), 'hide')
+            return
+        endif
+
+        " Hidden and still running: show the same session again.
+        if s:term_buf > 0 && term_getstatus(s:term_buf) =~# 'running'
+            execute 'botright sbuffer ' . s:term_buf
+            resize 12
+            normal! i
+            return
+        endif
+
+        " ++close drops the window and buffer when the shell exits.
+        botright terminal ++close ++rows=12
+        let s:term_buf = bufnr('')
+    endfunction
+
+    " ExitPre only fires when the quit would really leave Vim, not when a
+    " split is closed. The shell is idle when it owns the terminal's
+    " foreground process group (otherwise a job of its own does).
+    function! s:EndIdleTerminal() abort
+        if s:term_buf < 1 || term_getstatus(s:term_buf) !~# 'running'
+            return
+        endif
+
+        let l:pid = string(job_info(term_getjob(s:term_buf)).process)
+        if trim(system('ps -o tpgid= -p ' . l:pid)) ==# l:pid
+            execute 'bwipeout! ' . s:term_buf
+        endif
+    endfunction
+
+    nnoremap <silent> <leader>t :call <SID>ToggleTerminal()<CR>
+    tnoremap <silent> <C-w>t <C-w>:call <SID>ToggleTerminal()<CR>
+
+    " A terminal has no use for line numbers, the sign column or whitespace
+    " markers.
+    augroup terminal_window
+        autocmd!
+        autocmd TerminalOpen * setlocal nonumber norelativenumber nolist signcolumn=no
+        autocmd ExitPre * call s:EndIdleTerminal()
+    augroup END
+endif
 
 " ---------------------------------------------------------------------------
 " Files
