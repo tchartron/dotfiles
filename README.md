@@ -114,7 +114,8 @@ To uninstall, delete the symlinks listed in [Layout](#layout).
 | `config/starship/starship.toml` | `~/.config/starship.toml` | macOS |
 | `config/ghostty/config.ghostty` | `~/.config/ghostty/config.ghostty` | macOS |
 | `config/zed/settings.json`, `keymap.json` | `~/.config/zed/` | macOS |
-| `config/glow/gruvbox.json` | `~/.config/glow/gruvbox.json` | macOS |
+| `config/leaf/config.toml` | `~/.config/leaf/config.toml` | macOS |
+| `config/leaf/gruvbox-transparent.toml` | `~/.config/leaf/themes/gruvbox-transparent.toml` | macOS |
 | `config/vim/plugins.txt` | read by `install-plugins.sh` | both |
 | `Brewfile` | read by `brew bundle` | macOS |
 
@@ -273,8 +274,9 @@ bind-mounted source on the host.
 
 ### Markdown
 
-- There is **no preview inside Vim**: render the file in another tmux pane
-  with `md file.md` (see [Shell](#shell-zsh)).
+- There is **no preview inside Vim**: open another tmux pane and run
+  `md file.md` (see [Markdown in the terminal](#markdown-in-the-terminal)). It
+  reloads on every save, so the preview follows what you type in Vim.
 - Code inside fenced blocks (php, sh, yaml, json, go, html, javascript,
   dockerfile, terraform) is **syntax highlighted** in the editor itself.
 - `gc` / `gcc` comments lines, and `gx` opens the link under the cursor.
@@ -525,38 +527,36 @@ direnv loads and unloads `.envrc` files when you `cd`. On older fzf versions
 
 | Command | Action |
 | --- | --- |
-| `md file.md` | Render the file in a scrollable pager (`q` to quit) |
-| `md` | Browse the Markdown files of the current directory (glow's file browser) |
-| `glow -p file.md` | Same renderer, called directly; `glow https://...` renders a remote README |
+| `md file.md` | Render the file in [leaf](https://github.com/rivolink/leaf); it reloads when the file changes (`q` to quit) |
+| `md` | Browse the Markdown files of the current directory (leaf's file picker) |
 | `bat file.md` | Syntax-highlighted source, not rendered |
 
-`md` uses glow when installed (macOS) and falls back to `bat`, then `less`,
-so it also works on Ubuntu servers. `GLOW_STYLE` points glow at the gruvbox
-style, so a plain `glow file.md` is styled the same way.
+The usual use is a **tmux split next to Vim**: edit in one pane, run
+`md file.md` in the other, and every `:w` updates the preview while keeping
+your scroll position.
+
+Keys inside leaf: `j` / `k` or the mouse to scroll, `t` table of contents (then
+`1`-`9` to jump to a section), `/` search with `n` / `N`, `Ctrl-P` fuzzy file
+picker, `Shift-T` theme picker, `Ctrl-E` open the file in `$EDITOR`, `?` all
+keys.
+
+`md` uses leaf when installed (macOS) and falls back to `bat`, then `less`,
+so it also works on Ubuntu servers (there you get the highlighted source, not a
+rendered view).
 
 ### Markdown style
 
-glow's built-in `dark` style paints background blocks (violet behind titles,
-gray behind inline code) that clash with gruvbox and a translucent terminal.
-`config/glow/gruvbox.json` (linked to `~/.config/glow/gruvbox.json`) uses
-**no background colors at all**:
+leaf's built-in themes (arctic, forest, ocean, solarized-dark) all paint an
+opaque background, which hides Ghostty's transparency and blur. The theme in use
+is `config/leaf/gruvbox-transparent.toml` (linked to
+`~/.config/leaf/themes/`, selected by `config/leaf/config.toml`). It is leaf's
+own gruvbox theme with one change: the content area and the table-of-contents
+panel use `"reset"`, the terminal's default background, so nothing is painted
+behind the text. Inline code, highlights and the status bar keep their gruvbox
+background colors.
 
-| Element | Rendering |
-| --- | --- |
-| `#` title | yellow, bold, underlined, with a `▌` marker |
-| `##` title | green, bold, underlined |
-| `###` to `######` | aqua, blue, purple, gray, bold, with the `#` marks kept |
-| Bold / italic / strike | orange bold / purple italic / gray crossed out |
-| Inline code | orange |
-| Code blocks | gruvbox syntax highlighting, indented |
-| Links | blue bold text, gray underlined URL |
-| Quotes | gray italic with a `▌` bar |
-| Lists, tasks | `•` bullets, numbers, `[✓]` and `[ ]` |
-| Tables | box-drawing borders |
-
-To change a color, edit the hex values in that file and preview again (no
-restart needed). The code-block colors are quantized to the 256-color palette by
-the renderer, so they are close to, not exactly, the gruvbox hexes.
+To change a color, edit the hex values in that file and reopen the preview. To
+use another theme once, run `leaf --theme forest file.md`.
 
 ### Options
 
@@ -590,7 +590,7 @@ the renderer, so they are close to, not exactly, the gruvbox hexes.
 
 ### Tools installed by the Brewfile
 
-Shell: starship, fzf, zoxide, direnv. CLI: ripgrep, fd, bat, jq, yq, glow. Terminal:
+Shell: starship, fzf, zoxide, direnv. CLI: ripgrep, fd, bat, jq, yq, leaf. Terminal:
 tmux, vim. Git: git. DevOps: awscli, kubectl, helm, k9s, terraform, ansible.
 Editor tooling: node, go, gopls, universal-ctags, shellcheck, hadolint,
 yamllint, ansible-lint, prettier, terraform-ls, bash-language-server,

@@ -1,0 +1,9 @@
+# ~/.config/leaf/config.toml (linked by bootstrap.sh). Everything not set here
+# keeps leaf's default; see https://github.com/rivolink/leaf/blob/main/config.toml
+
+# Gruvbox on the terminal background (themes/gruvbox-transparent.toml).
+theme = "gruvbox-transparent"
+
+# Reload when the file changes: edit in Vim in one tmux pane, `md file.md` in
+# the next, and the preview follows every save.
+watch = true

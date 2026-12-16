@@ -12,7 +12,7 @@ brew "fd"
 brew "bat"
 brew "jq"
 brew "yq"
-brew "glow"
+brew "leaf-markdown-viewer"
 
 # Terminal
 brew "tmux"
