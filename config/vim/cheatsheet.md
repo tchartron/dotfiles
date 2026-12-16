@@ -74,25 +74,6 @@ plugin (server) the sidebar is netrw.
 | `<Space>yp` | Copy the file path, relative to the working directory |
 | `<Space>yP` | Copy the absolute file path |
 
-### Terminal
-
-Bundled with Vim, so it works on a server too. One shell, in a split at the
-bottom. Hiding it keeps the session (and anything running in it) alive.
-
-| Keys | Action |
-| --- | --- |
-| `<Space>t` | Show / hide the shell; the same session comes back |
-| `Ctrl-W t` | Same, typed from inside the shell |
-| `Ctrl-W N` | Normal mode in the shell: scroll, `/` search, yank. `i` types again |
-| `Ctrl-W h/j/k/l` | Move to another window (all `Ctrl-W` keys work in the shell) |
-| `Ctrl-W .` | Send a real `Ctrl-W` to the shell (e.g. zsh delete-word) |
-| `Ctrl-D` | Exit the shell for good; the next `<Space>t` starts a new one |
-
-Quitting Vim ends a shell that sits at its prompt. If something runs in it
-(server, build), `:q` refuses with `E947`: bring the shell back with
-`<Space>t` and stop the job. Run one command without the shell: `:term make`,
-or `:!make` for a quick one.
-
 ### Plugin keys you won't find on a fresh box
 
 | Plugin | Keys |

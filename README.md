@@ -164,7 +164,6 @@ leader. On a server without the plugin layer, only the stock Vim keys work.
 | `]c` / `[c` | Next / previous changed hunk |
 | `<Space>hs` `hp` `hu` | Stage / preview / undo a hunk |
 | `<Space>yp` / `<Space>yP` | Copy the file path (relative to the working directory / absolute) |
-| `<Space>t` | Show / hide a terminal (shell) in a bottom split; the session survives hiding |
 | `:Rename` `:Delete` `:Mkdir` `:SudoWrite` | File operations (vim-eunuch) |
 | `<Space><Space>` | Clear search highlighting |
 
@@ -233,26 +232,6 @@ file) for the few files you keep returning to.
 
 `:grep` is wired to ripgrep as well (`:grep foo`), and `:find <part of name>`
 works on the whole project (`path+=**`).
-
-### Terminal
-
-`<Space>t` opens a shell in a split at the bottom (Vim's built-in `:terminal`,
-no plugin, so it works on a server too) and toggles it. Hiding it does **not**
-stop the shell: the next `<Space>t` brings the same session back, with a dev
-server or a `tail -f` still running.
-
-| Keys | Action |
-| --- | --- |
-| `<Space>t` | Show / hide the shell |
-| `Ctrl-W t` | Same, from inside the shell (keys typed there go to the shell) |
-| `Ctrl-W N` | Normal mode in the shell: scroll, search, yank; `i` to type again |
-| `Ctrl-W h/j/k/l` | Move to another window (`Ctrl-W` is Vim's window prefix here) |
-| `Ctrl-W .` | Send a literal `Ctrl-W` to the shell (zsh delete-word) |
-| `Ctrl-D` | Exit the shell; the next `<Space>t` starts a new one |
-
-Quitting Vim ends a shell that sits at its prompt. If a command is running in
-the foreground, `:q` refuses with `E947` instead; show the shell and stop it.
-A new shell starts in Vim's current working directory.
 
 ### Code intelligence (ALE, macOS only)
 
