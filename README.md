@@ -134,7 +134,8 @@ Two layers:
 **Leader key: `Space`.** Vim 8.1+ is required for the plugin layer.
 
 A day-to-day memo (keys, fugitive workflow, habits) lives in
-[`config/vim/cheatsheet.md`](config/vim/cheatsheet.md); preview it with `<Space>m`.
+[`config/vim/cheatsheet.md`](config/vim/cheatsheet.md); read it rendered with
+`md config/vim/cheatsheet.md`.
 
 ### Quick reference
 
@@ -151,7 +152,6 @@ leader. On a server without the plugin layer, only the stock Vim keys work.
 | `<Space>e` | Explorer sidebar, opened on the current file (again to close) |
 | `<Space><Tab>` | Previous file (same as `Ctrl-^`); again to come back |
 | `-` | Parent directory (vinegar) |
-| `<Space>m` | Preview the Markdown file, rendered |
 | `gd` | **Go to definition** (where the function, class or variable is defined). `Ctrl-O` goes back |
 | `gr` | Find every reference |
 | `K` | Show the documentation under the cursor |
@@ -183,7 +183,6 @@ variable. With the language server on macOS it follows the symbol across files
 | `<Space>e` | Toggle the **file explorer sidebar**, revealing the current file |
 | `-` | Open the parent directory (vinegar). `-` again goes up |
 | `<Space><Space>` | Clear search highlighting |
-| `<Space>m` | **Preview the Markdown file** (see below) |
 
 Inside any fzf list: type to filter, `Ctrl-J/K` or arrows to move, `Enter` to
 open, `Ctrl-T` / `Ctrl-X` / `Ctrl-V` to open in a tab / split / vsplit, `Tab`
@@ -274,18 +273,11 @@ bind-mounted source on the host.
 
 ### Markdown
 
-- **`<Space>m`** (in a `.md` buffer) saves the file and shows it **rendered**
-  with [glow](https://github.com/charmbracelet/glow): styled titles, bold and
-  italic text, lists, task lists, tables, quotes, links and syntax-highlighted
-  code blocks, in a scrollable pager. Inside tmux it opens in a **popup** over
-  Vim; elsewhere it takes the whole screen. `q` closes it and you are back in
-  Vim at the same place. Needs `glow` (macOS: in the Brewfile). The look comes
-  from `config/glow/gruvbox.json` (see [Markdown style](#markdown-style)).
+- There is **no preview inside Vim**: render the file in another tmux pane
+  with `md file.md` (see [Shell](#shell-zsh)).
 - Code inside fenced blocks (php, sh, yaml, json, go, html, javascript,
   dockerfile, terraform) is **syntax highlighted** in the editor itself.
 - `gc` / `gcc` comments lines, and `gx` opens the link under the cursor.
-
-Outside Vim, use `md` in the shell (see [Shell](#shell-zsh)).
 
 ### Git (fugitive + gitgutter)
 
