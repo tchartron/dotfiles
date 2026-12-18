@@ -16,6 +16,8 @@
 "   <leader>gl  git log          ]c / [c     next/prev hunk
 "   <leader>hs / hp / hu   stage / preview / undo hunk (gitgutter)
 "
+"   <leader>m   preview Markdown (leaf takes over the window; q returns)
+"
 "   LSP / ALE (macOS only):
 "   gd          definition       gr          references     K           hover
 "   <leader>s   symbol search (class / function by name, then <CR>)
@@ -138,6 +140,35 @@ if s:has('fzf') && s:has('fzf.vim') && executable('fzf')
     nnoremap <leader>b :Buffers<CR>
     nnoremap <leader>o :BTags<CR>
     nnoremap <leader>/ :RG<CR>
+endif
+
+" ---------------------------------------------------------------------------
+" Markdown preview (leaf)
+" ---------------------------------------------------------------------------
+
+" Hands the whole Vim window (the tmux pane Vim runs in) to leaf, rendered with
+" the gruvbox theme from ~/.config/leaf. q quits leaf and Vim comes back exactly
+" as it was: same buffer, same cursor. Vim is idle while leaf runs, so this is
+" for reading; for a preview that follows your edits, run `md file.md` in a
+" second tmux pane (leaf reloads on save).
+function! s:MarkdownPreview() abort
+    if expand('%') ==# ''
+        echo 'No file to preview'
+        return
+    endif
+
+    " Show the latest edits (leaf reads the file from disk).
+    silent! update
+
+    execute 'silent !leaf ' . shellescape(expand('%:p'), 1)
+    redraw!
+endfunction
+
+if executable('leaf')
+    augroup markdown_preview
+        autocmd!
+        autocmd FileType markdown nnoremap <buffer> <silent> <leader>m :call <SID>MarkdownPreview()<CR>
+    augroup END
 endif
 
 " ---------------------------------------------------------------------------

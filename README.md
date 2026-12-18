@@ -135,8 +135,7 @@ Two layers:
 **Leader key: `Space`.** Vim 8.1+ is required for the plugin layer.
 
 A day-to-day memo (keys, fugitive workflow, habits) lives in
-[`config/vim/cheatsheet.md`](config/vim/cheatsheet.md); read it rendered with
-`md config/vim/cheatsheet.md`.
+[`config/vim/cheatsheet.md`](config/vim/cheatsheet.md); preview it with `<Space>m`.
 
 ### Quick reference
 
@@ -165,6 +164,7 @@ leader. On a server without the plugin layer, only the stock Vim keys work.
 | `]c` / `[c` | Next / previous changed hunk |
 | `<Space>hs` `hp` `hu` | Stage / preview / undo a hunk |
 | `<Space>yp` / `<Space>yP` | Copy the file path (relative to the working directory / absolute) |
+| `<Space>m` | Preview the Markdown file in leaf, in the Vim pane (`q` returns) |
 | `:Rename` `:Delete` `:Mkdir` `:SudoWrite` | File operations (vim-eunuch) |
 | `<Space><Space>` | Clear search highlighting |
 
@@ -184,6 +184,7 @@ variable. With the language server on macOS it follows the symbol across files
 | `<Space>e` | Toggle the **file explorer sidebar**, revealing the current file |
 | `-` | Open the parent directory (vinegar). `-` again goes up |
 | `<Space><Space>` | Clear search highlighting |
+| `<Space>m` | **Preview the Markdown file** (see [Markdown](#markdown)) |
 
 Inside any fzf list: type to filter, `Ctrl-J/K` or arrows to move, `Enter` to
 open, `Ctrl-T` / `Ctrl-X` / `Ctrl-V` to open in a tab / split / vsplit, `Tab`
@@ -274,9 +275,17 @@ bind-mounted source on the host.
 
 ### Markdown
 
-- There is **no preview inside Vim**: open another tmux pane and run
-  `md file.md` (see [Markdown in the terminal](#markdown-in-the-terminal)). It
-  reloads on every save, so the preview follows what you type in Vim.
+- **`<Space>m`** (in a `.md` buffer) saves the file and hands the Vim pane to
+  [leaf](https://github.com/rivolink/leaf), which shows it **rendered**: styled
+  titles, tables, task lists, quotes, links and highlighted code blocks, on the
+  terminal's own background. `q` quits leaf and Vim comes back exactly as it was
+  (same buffer, same cursor). Vim is idle meanwhile, so this is for **reading**;
+  it opens at the top of the file (`t` table of contents, `/` search). Needs
+  `leaf` (macOS: in the Brewfile); without it the key does not exist. The look
+  comes from `config/leaf/` (see [Markdown style](#markdown-style)).
+- To see a preview that follows your edits, open a second tmux pane and run
+  `md file.md` (see [Markdown in the terminal](#markdown-in-the-terminal)); it
+  reloads on every save.
 - Code inside fenced blocks (php, sh, yaml, json, go, html, javascript,
   dockerfile, terraform) is **syntax highlighted** in the editor itself.
 - `gc` / `gcc` comments lines, and `gx` opens the link under the cursor.
@@ -531,14 +540,16 @@ direnv loads and unloads `.envrc` files when you `cd`. On older fzf versions
 | `md` | Browse the Markdown files of the current directory (leaf's file picker) |
 | `bat file.md` | Syntax-highlighted source, not rendered |
 
-The usual use is a **tmux split next to Vim**: edit in one pane, run
-`md file.md` in the other, and every `:w` updates the preview while keeping
-your scroll position.
+To **read** a Markdown file from Vim, use `<Space>m` (no extra pane). To
+**write** one with a live preview, use a **tmux split next to Vim**: edit in
+one pane, run `md file.md` in the other, and every `:w` updates the preview
+while keeping your scroll position.
 
 Keys inside leaf: `j` / `k` or the mouse to scroll, `t` table of contents (then
 `1`-`9` to jump to a section), `/` search with `n` / `N`, `Ctrl-P` fuzzy file
 picker, `Shift-T` theme picker, `Ctrl-E` open the file in `$EDITOR`, `?` all
-keys.
+keys. When leaf was opened from Vim with `<Space>m`, leave it with `q` rather
+than `Ctrl-E`, which would start a second Vim inside.
 
 `md` uses leaf when installed (macOS) and falls back to `bat`, then `less`,
 so it also works on Ubuntu servers (there you get the highlighted source, not a
