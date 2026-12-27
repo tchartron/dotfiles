@@ -1,13 +1,13 @@
 # ~/.config/starship.toml
 #
-# Gruvbox dark, one discreet rounded segment per module (tonal: bg1 pill,
+# Nord, one discreet rounded segment per module (tonal: bg1 pill,
 # coloured text). Each segment draws its own caps, so it can appear or
 # disappear without breaking its neighbours.
 # Needs a Nerd Font (Maple Mono NF, see the Brewfile). Local macOS only:
 # the Ubuntu servers keep the plain zsh prompt.
 
 add_newline = true
-palette = "gruvbox_dark"
+palette = "nord"
 
 format = """
 $directory\
@@ -19,17 +19,17 @@ $status\
 $line_break\
 $character"""
 
-[palettes.gruvbox_dark]
-# Pills share one background (bg1 here is gruvbox bg2, light enough to stay
+[palettes.nord]
+# Pills share one background (bg1 here is Nord's nord2, light enough to stay
 # visible on a translucent terminal). Only the text is coloured, with the
-# bright gruvbox accents.
-bg1 = "#504945"
-red = "#fb4934"
-green = "#b8bb26"
-yellow = "#fabd2f"
-blue = "#83a598"
-aqua = "#8ec07c"
-orange = "#fe8019"
+# Nord accents.
+bg1 = "#434c5e"
+red = "#bf616a"
+green = "#a3be8c"
+yellow = "#ebcb8b"
+blue = "#81a1c1"
+aqua = "#88c0d0"
+orange = "#d08770"
 
 # ---------------------------------------------------------------------------
 # Directory

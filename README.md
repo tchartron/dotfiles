@@ -115,7 +115,7 @@ To uninstall, delete the symlinks listed in [Layout](#layout).
 | `config/ghostty/config.ghostty` | `~/.config/ghostty/config.ghostty` | macOS |
 | `config/zed/settings.json`, `keymap.json` | `~/.config/zed/` | macOS |
 | `config/leaf/config.toml` | `~/.config/leaf/config.toml` | macOS |
-| `config/leaf/gruvbox-transparent.toml` | `~/.config/leaf/themes/gruvbox-transparent.toml` | macOS |
+| `config/leaf/nord-transparent.toml` | `~/.config/leaf/themes/nord-transparent.toml` | macOS |
 | `config/vim/plugins.txt` | read by `install-plugins.sh` | both |
 | `Brewfile` | read by `brew bundle` | macOS |
 
@@ -347,7 +347,7 @@ tags and keywords), `comment` (`gc` / `gcc` toggle comments), `editorconfig`,
   cursor line, sign column always on, 5 lines of scroll margin, **long lines
   wrapped** (display only, the file is not changed; `yow` toggles it),
   **transparent background** (the
-  gruvbox background is cleared so Ghostty's opacity and blur show through),
+  Nord background is cleared so Ghostty's opacity and blur show through),
   visible tabs / trailing spaces / non-breaking spaces, truecolor when the
   terminal supports it, 256 colors on a basic `$TERM`.
 - **Indent:** 4 spaces, 2 for YAML, Helm and Terraform.
@@ -480,7 +480,7 @@ from 1, windows renumber when one closes, `escape-time` 10 ms (no lag on
 
 ### Status bar
 
-Gruvbox with powerline arrows. It needs a Nerd Font (Maple Mono NF).
+Nord with powerline arrows. It needs a Nerd Font (Maple Mono NF).
 
 - **Left:** the session name in a green block. It **turns orange while the
   prefix is active**, so you can see that tmux is listening.
@@ -522,7 +522,7 @@ In **insert mode all the usual keys still work**, like in any shell on macOS:
 
 | Keys / command | Action |
 | --- | --- |
-| `Ctrl-R` | Fuzzy history search (gruvbox colors) |
+| `Ctrl-R` | Fuzzy history search (Nord colors) |
 | `Ctrl-T` | Fuzzy file picker; inserts the path (`vim ` then `Ctrl-T`) |
 | `Alt-C` | Fuzzy `cd` into a subdirectory |
 | `**<Tab>` | Fuzzy completion, e.g. `vim **<Tab>`, `kill <Tab>` |
@@ -559,12 +559,13 @@ rendered view).
 
 leaf's built-in themes (arctic, forest, ocean, solarized-dark) all paint an
 opaque background, which hides Ghostty's transparency and blur. The theme in use
-is `config/leaf/gruvbox-transparent.toml` (linked to
+is `config/leaf/nord-transparent.toml` (linked to
 `~/.config/leaf/themes/`, selected by `config/leaf/config.toml`). It is leaf's
-own gruvbox theme with one change: the content area and the table-of-contents
-panel use `"reset"`, the terminal's default background, so nothing is painted
-behind the text. Inline code, highlights and the status bar keep their gruvbox
-background colors.
+gruvbox theme recolored with the Nord palette, with the content area and the
+table-of-contents panel on `"reset"`, the terminal's default background, so
+nothing is painted behind the text. Inline code, highlights and the status bar
+keep a background color. Code blocks use `base16-ocean.dark`, as leaf ships no
+Nord syntax theme.
 
 To change a color, edit the hex values in that file and reopen the preview. To
 use another theme once, run `leaf --theme forest file.md`.
@@ -578,7 +579,7 @@ use another theme once, run `leaf --theme forest file.md`.
 - Completion is on; `k` completes like `kubectl`.
 - `$EDITOR` and `$VISUAL` are `vim`; `LANG` is `en_US.UTF-8`.
 - `PATH` has no duplicates and `~/.local/bin` comes first.
-- `bat` uses the `gruvbox-dark` theme. On Ubuntu, `bat` and `fd` aliases map to
+- `bat` uses the `Nord` theme. On Ubuntu, `bat` and `fd` aliases map to
   `batcat` and `fdfind`.
 
 ### Aliases
@@ -615,10 +616,10 @@ Maple Mono NF, Victor Mono.
 macOS only, two lines: a row of rounded **pills**, then the `❯` prompt
 character. Each pill draws its own caps, so it can appear or disappear without
 leaving gaps. A blank line separates commands. The pills are **tonal**: they
-all share one dark background (gruvbox `bg2`, `#504945`) and only the text is
-colored, with the bright gruvbox accents. To make them fainter or stronger,
-change `bg1` in the palette of `config/starship/starship.toml` (`#3c3836` is
-almost invisible on a translucent terminal, `#665c54` is more visible).
+all share one dark background (`nord2`, `#434c5e`) and only the text is
+colored, with the Nord accents. To make them fainter or stronger,
+change `bg1` in the palette of `config/starship/starship.toml` (`#3b4252` is
+almost invisible on a translucent terminal, `#4c566a` is more visible).
 
 | Pill | Text color | Shows |
 | --- | --- | --- |
@@ -636,7 +637,7 @@ becomes a yellow `❮` in vi normal mode.
 
 ## Ghostty
 
-- **Look:** Gruvbox Dark, Maple Mono NF 13 pt, 90% opacity with blur, 7 px
+- **Look:** Nord, Maple Mono NF 13 pt, 90% opacity with blur, 7 px
   padding, hidden title bar, blinking block cursor, mouse hidden while typing,
   a size overlay while resizing.
 - **Quick terminal:** `Cmd-Shift-Space` (global) slides a terminal in from the
@@ -677,7 +678,8 @@ fails on `zdiff3`.
 
 ## Zed
 
-Kept as a secondary editor, with Vim mode on and the same Gruvbox theme:
+Kept as a secondary editor, with Vim mode on and the same Nord theme (install
+the **Nord** extension from Zed's Extensions panel):
 
 - Vim mode, relative line numbers, 4-space tabs, format on save, inlay hints,
   inline diagnostics, Operator Mono font, soft wrap.
@@ -691,19 +693,19 @@ Kept as a secondary editor, with Vim mode on and the same Gruvbox theme:
 
 ## Theme
 
-**Gruvbox dark** everywhere: Ghostty, Vim, tmux, Starship, fzf, bat and Zed.
+**Nord** everywhere: Ghostty, Vim, tmux, Starship, fzf, bat and Zed.
 
 | Role | Hex |
 | --- | --- |
-| Background | `#282828` / `#3c3836` / `#504945` |
-| Foreground | `#ebdbb2` |
-| Gray | `#928374` / `#a89984` |
-| Green | `#98971a` / `#b8bb26` |
-| Yellow | `#d79921` / `#fabd2f` |
-| Orange | `#d65d0e` / `#fe8019` |
-| Blue | `#458588` |
-| Aqua | `#689d6a` / `#8ec07c` |
-| Red | `#cc241d` / `#fb4934` |
+| Background | `#2e3440` / `#3b4252` / `#434c5e` |
+| Foreground | `#d8dee9` / `#e5e9f0` / `#eceff4` |
+| Gray | `#4c566a` / `#616e88` |
+| Green | `#a3be8c` |
+| Yellow | `#ebcb8b` |
+| Orange | `#d08770` |
+| Blue | `#81a1c1` |
+| Aqua | `#88c0d0` / `#8fbcbb` |
+| Red | `#bf616a` |
 
 The **Maple Mono NF** font (Nerd Font) supplies the icons for the tmux status
 bar and the Starship pills. Without it you will see empty boxes: run

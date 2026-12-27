@@ -42,27 +42,26 @@ endfunction
 " Colors
 " ---------------------------------------------------------------------------
 
-" Transparent background: gruvbox paints an opaque #282828 on every cell, which
+" Transparent background: Nord paints an opaque #2E3440 on every cell, which
 " hides Ghostty's background-opacity and blur. Clearing the background of the
 " text area and the gutter lets the terminal's own background show through.
 " Must be defined before `colorscheme`, and re-runs when the scheme reloads.
 function! s:TransparentBackground() abort
     for l:group in ['Normal', 'NonText', 'EndOfBuffer', 'SignColumn', 'FoldColumn',
-    \               'LineNr', 'CursorLineNr',
-    \               'GruvboxRedSign', 'GruvboxGreenSign', 'GruvboxYellowSign',
-    \               'GruvboxBlueSign', 'GruvboxPurpleSign', 'GruvboxAquaSign',
-    \               'GruvboxOrangeSign']
+    \               'LineNr', 'CursorLineNr']
         execute 'highlight ' . l:group . ' guibg=NONE ctermbg=NONE'
     endfor
 endfunction
 
-if s:has('gruvbox')
+if s:has('nord-vim')
     augroup transparent_background
         autocmd!
-        autocmd ColorScheme gruvbox call s:TransparentBackground()
+        autocmd ColorScheme nord call s:TransparentBackground()
     augroup END
 
-    silent! colorscheme gruvbox
+    " Tinted lines in diffs instead of Nord's default inverted blocks.
+    let g:nord_uniform_diff_background = 1
+    silent! colorscheme nord
 endif
 
 " ---------------------------------------------------------------------------
@@ -147,7 +146,7 @@ endif
 " ---------------------------------------------------------------------------
 
 " Hands the whole Vim window (the tmux pane Vim runs in) to leaf, rendered with
-" the gruvbox theme from ~/.config/leaf. q quits leaf and Vim comes back exactly
+" the Nord theme from ~/.config/leaf. q quits leaf and Vim comes back exactly
 " as it was: same buffer, same cursor. Vim is idle while leaf runs, so this is
 " for reading; for a preview that follows your edits, run `md file.md` in a
 " second tmux pane (leaf reloads on save).

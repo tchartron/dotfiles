@@ -31,8 +31,9 @@ core  tpope/vim-unimpaired     db65482581a28e4ccf355be297f1864a4e66985c
 core  tpope/vim-vinegar        bb1bcddf43cfebe05eb565a84ab069b357d0b3d6
 core  tpope/vim-eunuch         929490937745cd96130d3e7948f762f0aa403314
 
-# Appearance
-core  morhetz/gruvbox          ef8864bb42bf244f0295d1c5a403b27e3d139695
+# Appearance (old repo name on purpose: the folder is named after the repo, and
+# nordtheme/vim would be installed as "vim")
+core  arcticicestudio/nord-vim  f13f5dfbb784deddbc1d8195f34dfd9ec73e2295
 
 # Filetypes
 core  towolf/vim-helm          2c8525fd98e57472769d137317bca83e477858ce

@@ -62,8 +62,8 @@ setopt INTERACTIVE_COMMENTS
 # fzf
 # ---------------------------------------------------------------------------
 
-# Gruvbox colors for fzf (also used by fzf inside Vim).
-export FZF_DEFAULT_OPTS="--color=fg:#ebdbb2,bg+:#3c3836,fg+:#ebdbb2,hl:#fabd2f,hl+:#fabd2f,info:#8ec07c,prompt:#fb4934,pointer:#fb4934,marker:#fb4934,spinner:#fb4934,header:#928374"
+# Nord colors for fzf (also used by fzf inside Vim).
+export FZF_DEFAULT_OPTS="--color=fg:#d8dee9,bg+:#3b4252,fg+:#d8dee9,hl:#ebcb8b,hl+:#ebcb8b,info:#88c0d0,prompt:#bf616a,pointer:#bf616a,marker:#bf616a,spinner:#bf616a,header:#616e88"
 
 if command -v fzf >/dev/null 2>&1; then
     autoload -Uz is-at-least
@@ -120,7 +120,7 @@ fi
 # bat
 # ---------------------------------------------------------------------------
 
-export BAT_THEME="gruvbox-dark"
+export BAT_THEME="Nord"
 
 # ---------------------------------------------------------------------------
 # Markdown
@@ -128,7 +128,7 @@ export BAT_THEME="gruvbox-dark"
 
 # leaf renders Markdown (styled titles, tables, code blocks, table of contents)
 # and reloads when the file changes. Its theme and watch mode come from
-# ~/.config/leaf/config.toml (gruvbox on the terminal's own background).
+# ~/.config/leaf/config.toml (Nord on the terminal's own background).
 #
 # md file.md  renders a Markdown file in the terminal (q to quit).
 # md          browses the Markdown files of the current directory (leaf only).

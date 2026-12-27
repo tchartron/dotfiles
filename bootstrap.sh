@@ -103,7 +103,7 @@ if [[ "$PLATFORM" == "macos" ]]; then
     add_link "$DOTFILES_DIR/config/zed/settings.json" "$HOME/.config/zed/settings.json"
     add_link "$DOTFILES_DIR/config/zed/keymap.json" "$HOME/.config/zed/keymap.json"
     add_link "$DOTFILES_DIR/config/leaf/config.toml" "$HOME/.config/leaf/config.toml"
-    add_link "$DOTFILES_DIR/config/leaf/gruvbox-transparent.toml" "$HOME/.config/leaf/themes/gruvbox-transparent.toml"
+    add_link "$DOTFILES_DIR/config/leaf/nord-transparent.toml" "$HOME/.config/leaf/themes/nord-transparent.toml"
 fi
 
 preflight_links() {

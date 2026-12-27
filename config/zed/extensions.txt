@@ -21,3 +21,4 @@ Ansible
 Helm
 Toml
 Github Themes
+Nord
